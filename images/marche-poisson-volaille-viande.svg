@@ -1,1 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900"><defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#d8e8e5"/><stop offset="1" stop-color="#f2c28c"/></linearGradient><linearGradient id="roof" x2="0" y2="1"><stop stop-color="#347d83"/><stop offset="1" stop-color="#1d555c"/></linearGradient></defs><rect width="1200" height="900" fill="url(#bg)"/><path d="M0 275h1200v625H0z" fill="#d4a06b"/><path d="M65 230h1070l-70 135H135z" fill="url(#roof)"/><path d="M135 365h930v420H135z" fill="#fff0d9"/><path d="M135 365h930v42H135z" fill="#28666a"/><g fill="#754c32"><path d="M160 700h880v40H160z"/><path d="M185 740h28v95h-28zm800 0h28v95h-28z"/></g><g><rect x="180" y="470" width="260" height="190" rx="22" fill="#b7d8d4"/><path d="M205 600q90-95 210 0v45H205z" fill="#4f9ba1"/><g fill="#dce9e5" stroke="#4c777b" stroke-width="5"><path d="M220 560q35-65 75 0q-38 55-75 0z"/><path d="M290 535q40-70 80 0q-40 60-80 0z"/><path d="M350 575q32-60 65 0q-30 48-65 0z"/></g><g stroke="#4c777b" stroke-width="5" fill="none"><path d="M250 555l-20-22m20 22l-20 22m90-42l-20-22m20 22l-20 22m90 15l-18-20m18 20l-18 20"/></g><text x="310" y="690" font-size="24" text-anchor="middle" fill="#27575a" font-family="Arial" font-weight="bold">POISSONS</text></g><g><rect x="470" y="470" width="260" height="190" rx="22" fill="#f3dfbd"/><ellipse cx="600" cy="570" rx="75" ry="58" fill="#f0c34e"/><path d="M540 555q-25-80 30-90q45 20 25 90z" fill="#f7d56c"/><path d="M610 540q15-75 70-50q28 35-25 75z" fill="#eab642"/><path d="M560 600q-15 30-40 35m110-34q30 30 55 20" stroke="#d79b37" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="570" cy="550" r="6" fill="#463a2d"/><circle cx="630" cy="550" r="6" fill="#463a2d"/><text x="600" y="690" font-size="24" text-anchor="middle" fill="#76522c" font-family="Arial" font-weight="bold">POULETS</text></g><g><rect x="760" y="470" width="260" height="190" rx="22" fill="#f1d8c6"/><path d="M800 605q-20-90 65-105q65 5 55 105z" fill="#a94836"/><path d="M865 600q-5-105 75-105q70 28 35 112z" fill="#c45b42"/><path d="M940 600q25-75 68-55q32 38-18 80z" fill="#963c31"/><path d="M820 550q40-25 65 0m30-28q45-22 70 8m-15 60q35-20 65 2" stroke="#eaa08a" stroke-width="8" fill="none" stroke-linecap="round"/><text x="890" y="690" font-size="24" text-anchor="middle" fill="#793c30" font-family="Arial" font-weight="bold">VIANDE</text></g><path d="M0 850h1200v50H0z" fill="#9d714d" opacity=".35"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900">
+<defs>
+ <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#f4e7cf"/><stop offset="1" stop-color="#d8c09b"/></linearGradient>
+ <linearGradient id="canopy" x2="0" y2="1"><stop stop-color="#244e4a"/><stop offset="1" stop-color="#102f32"/></linearGradient>
+ <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#f7ffff"/><stop offset=".45" stop-color="#9fb8b2"/><stop offset="1" stop-color="#597975"/></linearGradient>
+ <linearGradient id="fish" x2="0" y2="1"><stop stop-color="#f4f5e8"/><stop offset=".45" stop-color="#9abbb3"/><stop offset="1" stop-color="#527b79"/></linearGradient>
+ <linearGradient id="meat" x2="0" y2="1"><stop stop-color="#f0a18b"/><stop offset="1" stop-color="#a63e36"/></linearGradient>
+ <linearGradient id="chicken" x2="0" y2="1"><stop stop-color="#fff0c4"/><stop offset="1" stop-color="#d5a34f"/></linearGradient>
+ <pattern id="tiles" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M0 42L42 0" stroke="#fff" stroke-opacity=".12" stroke-width="2"/></pattern>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="13"/></filter>
+</defs>
+<rect width="1200" height="900" fill="url(#wall)"/>
+<path d="M0 0H1200V250H0Z" fill="#d4e1d7"/>
+<path d="M0 0H1200V55H0Z" fill="#244e4a"/>
+<path d="M70 180H1130L1060 330H140Z" fill="url(#canopy)"/>
+<path d="M70 180H1130L1060 330H140Z" fill="url(#tiles)"/>
+<path d="M140 330H1060V790H140Z" fill="#f7f0df"/>
+<path d="M140 330H1060V360H140Z" fill="#d2a36c"/>
+<path d="M0 790H1200V900H0Z" fill="#ba8d62"/>
+<path d="M0 790H1200V900H0Z" fill="url(#tiles)"/>
+<g opacity=".22" fill="#244e4a"><circle cx="190" cy="120" r="54"/><circle cx="1010" cy="112" r="75"/></g>
+<ellipse cx="600" cy="765" rx="490" ry="34" fill="#513d2e" opacity=".25" filter="url(#shadow)"/>
+<!-- ice counter -->
+<path d="M95 650Q600 610 1105 650L1080 760Q600 815 120 760Z" fill="#355b56"/>
+<path d="M110 630Q600 585 1090 630L1105 675Q600 730 95 675Z" fill="url(#steel)" stroke="#456c66" stroke-width="8"/>
+<path d="M120 650Q600 610 1080 650" fill="none" stroke="#fff" stroke-width="8" opacity=".7"/>
+<!-- fish display -->
+<g transform="translate(170 0)">
+ <path d="M65 600Q120 490 270 505Q360 510 410 575Q355 650 255 660Q120 665 65 600Z" fill="url(#fish)" stroke="#426d69" stroke-width="8"/>
+ <path d="M65 600L0 545L12 650Z" fill="#668f87" stroke="#426d69" stroke-width="8"/>
+ <path d="M220 520Q190 580 220 650M270 520Q245 580 270 650M320 535Q295 585 320 635" fill="none" stroke="#d9e7df" stroke-width="5" opacity=".8"/>
+ <path d="M115 560Q185 520 260 535" fill="none" stroke="#fff" stroke-width="10" opacity=".6"/>
+ <circle cx="350" cy="575" r="10" fill="#203a38"/><circle cx="353" cy="572" r="3" fill="#fff"/>
+ <path d="M240 585Q285 600 325 585" fill="none" stroke="#355b56" stroke-width="5"/>
+</g>
+<g transform="translate(180 48) scale(.65)">
+ <path d="M65 600Q120 490 270 505Q360 510 410 575Q355 650 255 660Q120 665 65 600Z" fill="#d4ded2" stroke="#78938a" stroke-width="9"/>
+ <path d="M65 600L0 545L12 650Z" fill="#829c8e" stroke="#78938a" stroke-width="9"/>
+ <path d="M220 520Q190 580 220 650M270 520Q245 580 270 650M320 535Q295 585 320 635" fill="none" stroke="#fff" stroke-width="7"/>
+ <circle cx="350" cy="575" r="10" fill="#203a38"/>
+</g>
+<!-- chicken tray -->
+<g transform="translate(540 465)">
+ <ellipse cx="110" cy="143" rx="125" ry="46" fill="#9eaa91"/>
+ <path d="M25 120Q20 40 100 25Q165 10 205 80Q230 145 155 170Q65 185 25 120Z" fill="url(#chicken)" stroke="#bd8e43" stroke-width="7"/>
+ <path d="M54 70Q0 35 14 105Q20 145 67 140Q100 115 54 70Z" fill="#f8e4ae" stroke="#bd8e43" stroke-width="6"/>
+ <path d="M165 82Q225 40 220 112Q208 151 169 139" fill="#f6dfaa" stroke="#bd8e43" stroke-width="6"/>
+ <path d="M90 40Q55 5 82 0Q112 8 112 36" fill="#bd5542"/>
+ <path d="M95 30Q130 -4 139 14Q138 37 112 45" fill="#d56b4c"/>
+ <path d="M215 93l30 10-30 13" fill="#d18a38"/>
+ <circle cx="170" cy="82" r="6" fill="#45392b"/>
+ <path d="M92 165l-8 35m50-35l-5 35" stroke="#b77c35" stroke-width="9" stroke-linecap="round"/>
+</g>
+<!-- meat cuts -->
+<g transform="translate(835 470)">
+ <path d="M15 150Q-5 80 60 38Q125 -2 200 35Q270 68 250 150Q230 205 150 195Q65 215 15 150Z" fill="url(#meat)" stroke="#8e3c35" stroke-width="8"/>
+ <path d="M48 80Q80 35 125 70Q160 95 132 135Q100 165 65 135Q38 115 48 80Z" fill="#f8d6b8" stroke="#f3b59a" stroke-width="9"/>
+ <path d="M160 48Q205 45 220 90Q230 125 190 140Q160 145 145 110Q132 75 160 48Z" fill="#f4c5a7" stroke="#f5ad93" stroke-width="8"/>
+ <path d="M20 165Q100 200 225 165" fill="none" stroke="#f6b39b" stroke-width="8" opacity=".7"/>
+</g>
+<!-- herb and market details -->
+<g fill="#4e7950"><path d="M115 630q-60-65-15-83q42 24 15 83m20-5q-10-80 40-76q30 48-20 83m-45 4q-60-30-40-65q45 8 40 65"/><path d="M1050 625q-50-70-5-84q45 30 5 84m20-4q-8-80 40-70q25 48-20 78"/></g>
+<g fill="#f9e6c5" opacity=".85"><circle cx="465" cy="676" r="8"/><circle cx="490" cy="650" r="6"/><circle cx="515" cy="682" r="7"/><circle cx="760" cy="670" r="8"/><circle cx="785" cy="645" r="6"/></g>
+<path d="M170 250H1030" stroke="#e8c99c" stroke-width="7" opacity=".7"/>
+</svg>
