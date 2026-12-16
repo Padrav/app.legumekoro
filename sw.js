@@ -1,5 +1,5 @@
 const BASE = '/app.legumekoro/'
-const CACHE = 'legumekoro-shell-v22'
+const CACHE = 'legumekoro-shell-v23'
 const IMAGE_CACHE = 'legumekoro-images-v9'
 const CORE = [BASE, BASE + 'index.html', BASE + 'logo.svg', BASE + 'manifest.webmanifest']
 
@@ -70,4 +70,20 @@ self.addEventListener('fetch', event => {
         return Response.error()
       })
   )
+})
+
+self.addEventListener('notificationclick', event => {
+  event.notification.close()
+  const target = event.notification.data?.url || '/app.legumekoro/'
+  event.waitUntil((async () => {
+    const clientsList = await self.clients.matchAll({ type: 'window', includeUncontrolled: true })
+    for (const client of clientsList) {
+      if ('focus' in client) {
+        await client.focus()
+        if ('navigate' in client) await client.navigate(target)
+        return
+      }
+    }
+    if (self.clients.openWindow) await self.clients.openWindow(target)
+  })())
 })
