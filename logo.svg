@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2f8b48"/><stop offset="1" stop-color="#17683b"/></linearGradient></defs>
+<rect width="512" height="512" rx="116" fill="#fff8ef"/>
+<circle cx="256" cy="230" r="170" fill="#f47b20" opacity=".10"/>
+<path d="M160 300h195l-19 82H184z" fill="url(#g)"/>
+<path d="M176 300c-8-52 8-98 48-119 15 36 12 70-7 101 31-66 72-95 125-86-4 49-31 82-83 98 45-11 80-4 104 22-44 33-95 33-151 3" fill="#3c9b50"/>
+<path d="M240 292c-17-44-13-84 12-119 27 27 37 58 29 93 14-47 41-75 81-84 9 43-6 78-45 106 35-16 65-15 91 3-28 37-71 51-128 42" fill="#8bc34a"/>
+<path d="M151 306h215l-15 24H166z" fill="#f47b20"/>
+<path d="M176 330h164l-10 43H186z" fill="#2f8b48"/>
+<path d="M204 348h108" stroke="#d8f0d6" stroke-width="8" stroke-linecap="round"/>
+<circle cx="205" cy="389" r="16" fill="#f47b20"/><circle cx="311" cy="389" r="16" fill="#f47b20"/>
+<path d="M135 260c-23-8-35-27-34-55 27 0 46 12 56 37M368 238c20-24 42-30 67-18-8 27-27 42-55 44" fill="none" stroke="#f47b20" stroke-width="15" stroke-linecap="round"/>
+<text x="256" y="455" text-anchor="middle" font-family="Arial,sans-serif" font-size="43" font-weight="800" fill="#17683b">Légume<tspan fill="#f47b20">Koro</tspan></text>
+</svg>
