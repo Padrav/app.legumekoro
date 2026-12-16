@@ -1,6 +1,6 @@
 const BASE = '/app.legumekoro/'
-const CACHE = 'legumekoro-shell-v4'
-const IMAGE_CACHE = 'legumekoro-images-v1'
+const CACHE = 'legumekoro-shell-v5'
+const IMAGE_CACHE = 'legumekoro-images-v2'
 const CORE = [BASE, BASE + 'index.html', BASE + 'logo.svg', BASE + 'manifest.webmanifest']
 
 self.addEventListener('install', event => {
@@ -15,7 +15,7 @@ self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
       .then(keys => Promise.all(
-        keys.filter(key => key.startsWith('legumekoro-shell-') && key !== CACHE)
+        keys.filter(key => (key.startsWith('legumekoro-shell-') && key !== CACHE) || (key.startsWith('legumekoro-images-') && key !== IMAGE_CACHE))
           .map(key => caches.delete(key))
       ))
       .then(() => self.clients.claim())
@@ -28,7 +28,7 @@ self.addEventListener('fetch', event => {
 
   if (request.method !== 'GET') return
 
-  // Les photos déjà chargées restent disponibles lors d'une connexion coupée.
+  // Les photos restent disponibles hors ligne jusqu'à la prochaine version de l'application.
   if (request.destination === 'image') {
     event.respondWith((async () => {
       const cache = await caches.open(IMAGE_CACHE)
