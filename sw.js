@@ -1,6 +1,6 @@
 const BASE = '/app.legumekoro/'
-const CACHE = 'legumekoro-shell-v7'
-const IMAGE_CACHE = 'legumekoro-images-v4'
+const CACHE = 'legumekoro-shell-v8'
+const IMAGE_CACHE = 'legumekoro-images-v5'
 const CORE = [BASE, BASE + 'index.html', BASE + 'logo.svg', BASE + 'manifest.webmanifest']
 
 self.addEventListener('install', event => {
