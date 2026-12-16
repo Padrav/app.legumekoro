@@ -1,5 +1,6 @@
 const BASE = '/app.legumekoro/'
-const CACHE = 'legumekoro-shell-v3'
+const CACHE = 'legumekoro-shell-v4'
+const IMAGE_CACHE = 'legumekoro-images-v1'
 const CORE = [BASE, BASE + 'index.html', BASE + 'logo.svg', BASE + 'manifest.webmanifest']
 
 self.addEventListener('install', event => {
@@ -25,9 +26,32 @@ self.addEventListener('fetch', event => {
   const request = event.request
   const url = new URL(request.url)
 
-  if (request.method !== 'GET' || url.origin !== self.location.origin || !url.pathname.startsWith(BASE)) return
+  if (request.method !== 'GET') return
 
-  // Réseau d'abord pour obtenir les fichiers les plus récents ; cache en secours hors ligne.
+  // Les photos déjà chargées restent disponibles lors d'une connexion coupée.
+  if (request.destination === 'image') {
+    event.respondWith((async () => {
+      const cache = await caches.open(IMAGE_CACHE)
+      const cached = await cache.match(request)
+      if (cached) return cached
+      try {
+        const response = await fetch(request)
+        if (response.ok || response.type === 'opaque') {
+          await cache.put(request, response.clone())
+          const keys = await cache.keys()
+          if (keys.length > 80) await cache.delete(keys[0])
+        }
+        return response
+      } catch {
+        return (await cache.match(request)) || Response.error()
+      }
+    })())
+    return
+  }
+
+  if (url.origin !== self.location.origin || !url.pathname.startsWith(BASE)) return
+
+  // Réseau d'abord pour les fichiers récents, cache en secours hors ligne.
   event.respondWith(
     fetch(request)
       .then(response => {
