@@ -1,5 +1,5 @@
 const BASE = '/app.legumekoro/'
-const CACHE = 'legumekoro-shell-v23'
+const CACHE = 'legumekoro-shell-v24'
 const IMAGE_CACHE = 'legumekoro-images-v9'
 const CORE = [BASE, BASE + 'index.html', BASE + 'logo.svg', BASE + 'manifest.webmanifest']
 
@@ -70,6 +70,26 @@ self.addEventListener('fetch', event => {
         return Response.error()
       })
   )
+})
+
+self.addEventListener('push', event => {
+  event.waitUntil((async () => {
+    let data = {}
+    try { data = event.data ? event.data.json() : {} } catch { data = { body: event.data?.text() || 'Nouveau message' } }
+    const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true })
+    const appIsFocused = windows.some(client => client.visibilityState === 'visible' && client.focused)
+    if (appIsFocused) return
+    await self.registration.showNotification(data.title || 'Nouveau message sur LégumeKoro', {
+      body: data.body || 'Vous avez reçu un message.',
+      icon: data.icon || '/app.legumekoro/logo.svg',
+      badge: data.badge || '/app.legumekoro/logo.svg',
+      tag: data.tag || 'legumekoro-message',
+      renotify: true,
+      silent: false,
+      vibrate: [180, 90, 180],
+      data: data.data || { url: '/app.legumekoro/#messages' }
+    })
+  })())
 })
 
 self.addEventListener('notificationclick', event => {
