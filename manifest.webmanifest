@@ -1,4 +1,5 @@
 {
+  "id": "/app.legumekoro/",
   "name": "LégumeKoro",
   "short_name": "LégumeKoro",
   "description": "Le marché frais du Mali",
@@ -10,10 +11,16 @@
   "theme_color": "#f1f8ef",
   "icons": [
     {
-      "src": "/app.legumekoro/logo.svg",
+      "src": "/app.legumekoro/logo.svg?v=2",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/app.legumekoro/logo.svg?v=2",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
     }
   ]
 }

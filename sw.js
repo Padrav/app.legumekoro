@@ -1,6 +1,7 @@
 const BASE = '/app.legumekoro/'
-const CACHE = 'legumekoro-shell-v45'
+const CACHE = 'legumekoro-shell-v46'
 const IMAGE_CACHE = 'legumekoro-images-v9'
+const BRAND_ICON = BASE + 'logo.svg?v=2'
 const CORE = [BASE, BASE + 'index.html', BASE + 'logo.svg', BASE + 'manifest.webmanifest']
 
 self.addEventListener('install', event => {
@@ -28,7 +29,6 @@ self.addEventListener('fetch', event => {
 
   if (request.method !== 'GET') return
 
-  // Les photos restent disponibles hors ligne jusqu'à la prochaine version de l'application.
   if (request.destination === 'image') {
     event.respondWith((async () => {
       const cache = await caches.open(IMAGE_CACHE)
@@ -51,7 +51,6 @@ self.addEventListener('fetch', event => {
 
   if (url.origin !== self.location.origin || !url.pathname.startsWith(BASE)) return
 
-  // Réseau d'abord pour les fichiers récents, cache en secours hors ligne.
   event.respondWith(
     fetch(request)
       .then(response => {
@@ -79,22 +78,22 @@ self.addEventListener('push', event => {
     const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true })
     const appIsFocused = windows.some(client => client.visibilityState === 'visible' && client.focused)
     if (appIsFocused) return
-    await self.registration.showNotification(data.title || 'Nouveau message sur LégumeKoro', {
-      body: data.body || 'Vous avez reçu un message.',
-      icon: data.icon || '/app.legumekoro/logo.svg',
-      badge: data.badge || '/app.legumekoro/logo.svg',
+    await self.registration.showNotification(data.title || 'LégumeKoro', {
+      body: data.body || 'Vous avez reçu une nouvelle notification.',
+      icon: BRAND_ICON,
+      badge: BRAND_ICON,
       tag: data.tag || 'legumekoro-message',
       renotify: true,
       silent: false,
       vibrate: [180, 90, 180],
-      data: data.data || { url: '/app.legumekoro/#messages' }
+      data: data.data || { url: BASE }
     })
   })())
 })
 
 self.addEventListener('notificationclick', event => {
   event.notification.close()
-  const target = event.notification.data?.url || '/app.legumekoro/'
+  const target = event.notification.data?.url || BASE
   event.waitUntil((async () => {
     const clientsList = await self.clients.matchAll({ type: 'window', includeUncontrolled: true })
     for (const client of clientsList) {
