@@ -1,6 +1,6 @@
 const BASE = '/app.legumekoro/'
-const CACHE = 'legumekoro-shell-v48'
-const IMAGE_CACHE = 'legumekoro-images-v9'
+const CACHE = 'legumekoro-shell-v52'
+const IMAGE_CACHE = 'legumekoro-images-v10'
 const BRAND_ICON = BASE + 'logo.svg?v=2'
 const CORE = [BASE, BASE + 'index.html', BASE + 'logo.svg', BASE + 'manifest.webmanifest']
 
