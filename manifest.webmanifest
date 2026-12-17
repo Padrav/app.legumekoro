@@ -6,7 +6,7 @@
   "start_url": "/app.legumekoro/",
   "scope": "/app.legumekoro/",
   "display": "standalone",
-  "background_color": "#fffaf4",
+  "background_color": "#216d42",
   "theme_color": "#216d42",
   "icons": [
     {
