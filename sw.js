@@ -1,6 +1,6 @@
 const BASE = '/app.legumekoro/'
-const CACHE = 'legumekoro-shell-v56'
-const IMAGE_CACHE = 'legumekoro-images-v10'
+const CACHE = 'legumekoro-shell-v57'
+const IMAGE_CACHE = 'legumekoro-images-v11'
 const BRAND_ICON = BASE + 'icons/icon-192.png'
 const CORE = [BASE, BASE + 'index.html', BASE + 'logo-officiel.jpg', BASE + 'manifest.webmanifest', BASE + 'favicon.ico', BASE + 'favicon-48.png', BASE + 'icons/icon-192.png', BASE + 'icons/icon-512.png', BASE + 'icons/icon-maskable-512.png', BASE + 'icons/apple-touch-icon.png']
 
@@ -39,7 +39,7 @@ self.addEventListener('fetch', event => {
         if (response.ok || response.type === 'opaque') {
           await cache.put(request, response.clone())
           const keys = await cache.keys()
-          if (keys.length > 80) await cache.delete(keys[0])
+          while (keys.length > 80) await cache.delete(keys.shift())
         }
         return response
       } catch {
