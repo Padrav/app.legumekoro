@@ -91,9 +91,21 @@ self.addEventListener('push', event => {
   })())
 })
 
+function safeNotificationTarget(value) {
+  try {
+    const url = new URL(typeof value === 'string' ? value : BASE, self.location.origin)
+    // Une notification ne doit jamais pouvoir envoyer l'utilisateur hors de LégumeKoro.
+    if (url.origin !== self.location.origin || url.protocol !== self.location.protocol) return BASE
+    if (url.username || url.password) return BASE
+    return url.pathname + url.search + url.hash
+  } catch {
+    return BASE
+  }
+}
+
 self.addEventListener('notificationclick', event => {
   event.notification.close()
-  const target = event.notification.data?.url || BASE
+  const target = safeNotificationTarget(event.notification.data?.url)
   event.waitUntil((async () => {
     const clientsList = await self.clients.matchAll({ type: 'window', includeUncontrolled: true })
     for (const client of clientsList) {
