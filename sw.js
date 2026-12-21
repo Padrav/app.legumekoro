@@ -1,8 +1,8 @@
 const BASE = '/'
-const CACHE = 'legumekoro-shell-v60'
+const CACHE = 'legumekoro-shell-v61'
 const IMAGE_CACHE = 'legumekoro-images-v11'
-const BRAND_ICON = BASE + 'icons/icon-192.png'
-const CORE = [BASE, BASE + 'index.html', BASE + 'logo-officiel.jpg', BASE + 'manifest.webmanifest', BASE + 'favicon.ico', BASE + 'favicon-48.png', BASE + 'icons/icon-192.png', BASE + 'icons/icon-512.png', BASE + 'icons/icon-maskable-512.png', BASE + 'icons/apple-touch-icon.png']
+const BRAND_ICON = BASE + 'logo-officiel.jpg'
+const CORE = [BASE, BASE + 'index.html', BASE + 'logo-officiel.jpg', BASE + 'manifest.webmanifest']
 
 self.addEventListener('install', event => {
   event.waitUntil(
