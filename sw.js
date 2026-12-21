@@ -1,8 +1,16 @@
 const BASE = '/'
-const CACHE = 'legumekoro-shell-v61'
+const CACHE = 'legumekoro-shell-v62'
 const IMAGE_CACHE = 'legumekoro-images-v11'
-const BRAND_ICON = BASE + 'logo-officiel.jpg'
-const CORE = [BASE, BASE + 'index.html', BASE + 'logo-officiel.jpg', BASE + 'manifest.webmanifest']
+const BRAND_ICON = BASE + 'icons/icon-192.png'
+const CORE = [
+  BASE,
+  BASE + 'index.html',
+  BASE + 'logo.svg',
+  BASE + 'manifest.webmanifest',
+  BASE + 'icons/icon-192.png',
+  BASE + 'icons/icon-512.png',
+  BASE + 'icons/icon-maskable-512.png'
+]
 
 self.addEventListener('install', event => {
   event.waitUntil(
@@ -94,7 +102,6 @@ self.addEventListener('push', event => {
 function safeNotificationTarget(value) {
   try {
     const url = new URL(typeof value === 'string' ? value : BASE, self.location.origin)
-    // Une notification ne doit jamais pouvoir envoyer l'utilisateur hors de LégumeKoro.
     if (url.origin !== self.location.origin || url.protocol !== self.location.protocol) return BASE
     if (url.username || url.password) return BASE
     return url.pathname + url.search + url.hash
