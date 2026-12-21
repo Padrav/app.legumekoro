@@ -1,10 +1,11 @@
 const BASE = '/'
-const CACHE = 'legumekoro-shell-v62'
+const CACHE = 'legumekoro-shell-v63'
 const IMAGE_CACHE = 'legumekoro-images-v11'
 const BRAND_ICON = BASE + 'icons/icon-192.png'
+const APP_SHELL = BASE + 'index.html'
 const CORE = [
   BASE,
-  BASE + 'index.html',
+  APP_SHELL,
   BASE + 'logo.svg',
   BASE + 'manifest.webmanifest',
   BASE + 'icons/icon-192.png',
@@ -13,11 +14,15 @@ const CORE = [
 ]
 
 self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE)
-      .then(cache => cache.addAll(CORE))
-      .then(() => self.skipWaiting())
-  )
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE)
+    // Cache each asset separately: a missing optional icon must not prevent
+    // the service worker and offline app shell from installing.
+    const results = await Promise.allSettled(CORE.map(url => cache.add(url)))
+    const shellReady = await cache.match(APP_SHELL)
+    if (!shellReady) throw new Error('LégumeKoro: impossible de mettre en cache la page principale.')
+    await self.skipWaiting()
+  })())
 })
 
 self.addEventListener('activate', event => {
@@ -31,20 +36,25 @@ self.addEventListener('activate', event => {
   )
 })
 
+async function cachedAppShell() {
+  return (await caches.match(APP_SHELL)) || (await caches.match(BASE))
+}
+
 self.addEventListener('fetch', event => {
   const request = event.request
   const url = new URL(request.url)
 
   if (request.method !== 'GET') return
 
-  if (request.destination === 'image') {
+  // Only cache same-origin app images. External images keep their own behavior.
+  if (request.destination === 'image' && url.origin === self.location.origin) {
     event.respondWith((async () => {
       const cache = await caches.open(IMAGE_CACHE)
       const cached = await cache.match(request)
       if (cached) return cached
       try {
         const response = await fetch(request)
-        if (response.ok || response.type === 'opaque') {
+        if (response.ok) {
           await cache.put(request, response.clone())
           const keys = await cache.keys()
           while (keys.length > 80) await cache.delete(keys.shift())
@@ -59,24 +69,37 @@ self.addEventListener('fetch', event => {
 
   if (url.origin !== self.location.origin || !url.pathname.startsWith(BASE)) return
 
-  event.respondWith(
-    fetch(request)
-      .then(response => {
+  // SPA navigation fallback: GitHub Pages may return its own 404/5xx page
+  // for a deep link. Never show that page when the app shell is available.
+  if (request.mode === 'navigate') {
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(request)
         if (response.ok) {
-          const copy = response.clone()
-          caches.open(CACHE).then(cache => cache.put(request, copy))
+          const cache = await caches.open(CACHE)
+          cache.put(request, response.clone()).catch(() => {})
+          return response
         }
-        return response
-      })
-      .catch(async () => {
-        const cached = await caches.match(request)
-        if (cached) return cached
-        if (request.mode === 'navigate') {
-          return (await caches.match(BASE + 'index.html')) || Response.error()
-        }
-        return Response.error()
-      })
-  )
+        return (await cachedAppShell()) || response
+      } catch {
+        return (await cachedAppShell()) || Response.error()
+      }
+    })())
+    return
+  }
+
+  event.respondWith((async () => {
+    try {
+      const response = await fetch(request)
+      if (response.ok) {
+        const cache = await caches.open(CACHE)
+        cache.put(request, response.clone()).catch(() => {})
+      }
+      return response
+    } catch {
+      return (await caches.match(request)) || Response.error()
+    }
+  })())
 })
 
 self.addEventListener('push', event => {
