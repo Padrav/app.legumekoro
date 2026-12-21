@@ -1,5 +1,5 @@
 const BASE = '/'
-const CACHE = 'legumekoro-shell-v63'
+const CACHE = 'legumekoro-shell-v64'
 const IMAGE_CACHE = 'legumekoro-images-v11'
 const BRAND_ICON = BASE + 'icons/icon-192.png'
 const APP_SHELL = BASE + 'index.html'
