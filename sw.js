@@ -1,6 +1,6 @@
 const BASE = '/'
 const CACHE = 'legumekoro-shell-v64'
-const IMAGE_CACHE = 'legumekoro-images-v11'
+const IMAGE_CACHE = 'legumekoro-images-v12'
 const BRAND_ICON = BASE + 'icons/icon-192.png'
 const APP_SHELL = BASE + 'index.html'
 const CORE = [
@@ -47,7 +47,7 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET') return
 
   // Only cache same-origin app images. External images keep their own behavior.
-  if (request.destination === 'image' && url.origin === self.location.origin) {
+  if (request.destination === 'image' && (url.origin === self.location.origin || url.origin === 'https://xjeuljnkwxlyizzzqglz.supabase.co')) {
     event.respondWith((async () => {
       const cache = await caches.open(IMAGE_CACHE)
       const cached = await cache.match(request)
