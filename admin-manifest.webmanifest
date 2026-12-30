@@ -1,0 +1,33 @@
+{
+  "id": "/portailbase23/",
+  "name": "LégumeKoro — Super Admin",
+  "short_name": "LK Super Admin",
+  "description": "Espace privé de gestion de LégumeKoro",
+  "lang": "fr",
+  "start_url": "/portailbase23/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f1f8ef",
+  "theme_color": "#216d42",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
