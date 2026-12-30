@@ -1,0 +1,7 @@
+{
+  "application": "LégumeKoro Super Admin",
+  "version": "1.0.0",
+  "entry": "/portailbase23/",
+  "manifest": "/admin-manifest.webmanifest",
+  "signupAlerts": "enabled"
+}

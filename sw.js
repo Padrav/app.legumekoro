@@ -1,5 +1,5 @@
 const BASE = '/'
-const CACHE = 'legumekoro-shell-v64'
+const CACHE = 'legumekoro-shell-v65'
 const IMAGE_CACHE = 'legumekoro-images-v12'
 const BRAND_ICON = BASE + 'icons/icon-192.png'
 const APP_SHELL = BASE + 'index.html'
@@ -108,7 +108,9 @@ self.addEventListener('push', event => {
     try { data = event.data ? event.data.json() : {} } catch { data = { body: event.data?.text() || 'Nouveau message' } }
     const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true })
     const appIsFocused = windows.some(client => client.visibilityState === 'visible' && client.focused)
-    if (appIsFocused) return
+    const isAdminSignupAlert = String(data.tag || '').startsWith('admin-signup-')
+    // Signup alerts must remain visible even while another LégumeKoro page is open.
+    if (appIsFocused && !isAdminSignupAlert) return
     await self.registration.showNotification(data.title || 'LégumeKoro', {
       body: data.body || 'Vous avez reçu une nouvelle notification.',
       icon: BRAND_ICON,
