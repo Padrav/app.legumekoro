@@ -1,5 +1,5 @@
 const SCOPE = '/portailbase23/'
-const CACHE = 'legumekoro-admin-shell-v2'
+const CACHE = 'legumekoro-admin-shell-v3'
 const ICON = '/icons/admin-icon-192.png'
 const PORTAL = SCOPE
 
